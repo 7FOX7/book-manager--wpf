@@ -31,5 +31,20 @@ namespace WpfApp1.Models
         public int UserID { get; set; }
 
         public User? User { get; set; }
+
+        public Book() { }
+
+        public Book(int id, string title, string author, string genre, StatusType status, int? rating, string? notes, string? coverUrl, int userID)
+        {
+            ID = id;
+            Title = title;
+            Author = author;
+            Genre = genre;
+            Status = status;
+            Rating = rating;
+            Notes = notes;
+            CoverUrl = coverUrl;
+            UserID = userID;
+        }
     }
 }

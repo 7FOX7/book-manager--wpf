@@ -11,5 +11,13 @@ namespace WpfApp1.Models
 
         [Required]
         public string Name { get; set; } = string.Empty;
+
+        public Status() { }
+
+        public Status(int id, string name)
+        {
+            ID = id;
+            Name = name; 
+        }
     }
 }
