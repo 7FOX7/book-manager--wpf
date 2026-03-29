@@ -16,6 +16,9 @@ namespace WpfApp1.Models
         [Required]
         public string Password { get; set; } = string.Empty;
 
+        // 1:M relationship
+        public Collection<Book> Books { get; set; } = []; 
+
         public User() { }
 
         public User(int id, string username, string password)
