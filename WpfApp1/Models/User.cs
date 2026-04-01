@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WpfApp1.Models
 {
-    class User
+    public class User
     {
         public int ID { get; set; }
 

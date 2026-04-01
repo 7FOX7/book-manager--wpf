@@ -5,7 +5,7 @@ using System.Text;
 
 namespace WpfApp1.Models
 {
-    class Book
+    public class Book
     {
         public int ID { get; set; }
 

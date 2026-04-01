@@ -5,7 +5,7 @@ using System.Text;
 
 namespace WpfApp1.Models
 {
-    enum StatusType
+    public enum StatusType
     {
         Finished = 1,
 
