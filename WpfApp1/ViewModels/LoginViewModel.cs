@@ -43,7 +43,7 @@ namespace WpfApp1.ViewModels
 
             if (user == null)
             {
-                ErrorMessage += "Invalid credentials. Login Failed.";
+                ErrorMessage += "Failure. Invalid credentials.";
                 return;
             }
 
