@@ -24,14 +24,24 @@ namespace WpfApp1.Views
             InitializeComponent();
         }
 
-        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        private void OnPasswordChanged(object sender, RoutedEventArgs e)
         {
-            
+            // Data context is set automatically for us when the view is first initialized
+            if (DataContext is RegisterViewModel registerViewModel)
+            {
+                string password = ((PasswordBox)sender).Password;
+                registerViewModel.Password = password;
+            }
         }
 
-        private void ConfirmPasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        private void OnConfirmPasswordChanged(object sender, RoutedEventArgs e)
         {
-            
+            // Data context is set automatically for us when the view is first initialized
+            if (DataContext is RegisterViewModel registerViewModel)
+            {
+                string password = ((PasswordBox)sender).Password;
+                registerViewModel.ConfirmPassword = password;
+            }
         }
     }
 }

@@ -1,11 +1,68 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using WpfApp1.Models;
+using WpfApp1.Services;
 
 namespace WpfApp1.ViewModels
 {
     public partial class RegisterViewModel : ObservableObject
     {
+        private readonly IAuthService authService;
+
+        // will be invoked when a user clicks 'Login' button
+        public event Action? LoginRequested;
+
+        // will be invoked when register is successful
+        public event Action? RegisterSuccess;
+
+        [ObservableProperty]
+        private string username = string.Empty;
+
+        [ObservableProperty]
+        private string password = string.Empty;
+
+        [ObservableProperty]
+        private string confirmPassword = string.Empty;
+
+        [ObservableProperty]
+        private string errorMessage = string.Empty;
+
+        // pass an interface instead of a class for better abstraction
+        public RegisterViewModel(IAuthService authService)
+        {
+            this.authService = authService;
+        }
+
+        [RelayCommand]
+        private void Register()
+        {
+            ErrorMessage = string.Empty;
+
+            if (Password != ConfirmPassword)
+            {
+                ErrorMessage += "Failure. Password doesn't match Confirm password.";
+                return;
+            }
+
+            bool isNewUser = authService.Register(Username, Password);
+
+            if (!isNewUser)
+            {
+                ErrorMessage += "Failure. User with the same username already exists.";
+                return;
+            }
+
+            // trigger an event; 
+            RegisterSuccess?.Invoke();
+        }
+
+        [RelayCommand]
+        private void GoToLogin()
+        {
+            LoginRequested?.Invoke();
+        }
     }
 }
