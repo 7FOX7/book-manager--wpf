@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp1.ViewModels;
 
 namespace WpfApp1
 {
@@ -16,9 +17,12 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        // make sure to register MainViewModel in startup method to make sure it's accessible
+        public MainWindow(MainViewModel vm)
         {
             InitializeComponent();
+            // bind a context
+            DataContext = vm;       // will provide access to the CurrentViewModel
         }
     }
 }
