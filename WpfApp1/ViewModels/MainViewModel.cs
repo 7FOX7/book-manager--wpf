@@ -1,0 +1,33 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace WpfApp1.ViewModels
+{
+    // acts as a source of truth - sets (returns) a current view model
+    public partial class MainViewModel : ObservableObject
+    {
+        // will be storing a view model that will be mapped against a certain view => LoginViewModel - LoginView
+        [ObservableProperty]
+        private ObservableObject currentViewModel;
+
+        private readonly LoginViewModel loginViewModel;
+        private readonly RegisterViewModel registerViewModel; 
+        private readonly HomeViewModel homeViewModel;
+
+        public MainViewModel(LoginViewModel loginViewModel, RegisterViewModel registerViewModel, HomeViewModel homeViewModel)
+        {
+            this.loginViewModel = loginViewModel;
+            this.registerViewModel = registerViewModel;
+            this.homeViewModel = homeViewModel;
+
+            // will always be listening for the event to fire. when fires - set current page to a certain view model => change the actual view
+            this.loginViewModel.RegisterRequested += () => CurrentViewModel = this.registerViewModel;
+            this.loginViewModel.LoginSuccess += () => CurrentViewModel = this.homeViewModel; 
+
+            // set a default view
+            CurrentViewModel = this.loginViewModel;
+        }
+    }
+}
