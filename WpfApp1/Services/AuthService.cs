@@ -8,56 +8,46 @@ using WpfApp1.Models;
 
 namespace WpfApp1.Services
 {
-    class AuthService : IAuthService
+    public class AuthService : IAuthService
     {
-        // will be used to create dbcontext (can pass any dbcontext)
-        private readonly IDbContextFactory<AppDbContext> contextFactory;
+        private readonly AppDbContext context;
 
-        // will provide properties and methods for checking currently logged in user
-        private readonly SessionManager sessionManager; 
+        public AuthService() { }
 
-        public AuthService(IDbContextFactory<AppDbContext> contextFactory, SessionManager sessionManager)
+        public AuthService(AppDbContext context) 
         {
-            this.contextFactory = contextFactory;
-            this.sessionManager = sessionManager;
+            this.context = context; 
         }
 
         public bool Register(string username, string password)
         {
-            // context will be disposed of after usage
-            using (var context = contextFactory.CreateDbContext())
+            // if a user with the same username already exists - exit
+            if (context.Users.Any(u => u.Username == username))
             {
-                if (context.Users.Any(u => u.Username == username))
-                {
-                    return false;
-                }
-
-                context.Users.Add(new User
-                {
-                    Username = username,
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(password)
-                });
-
-                context.SaveChanges();
-                return true;
+                return false;
             }
+
+            context.Users.Add(new User
+            {
+                Username = username,
+                // hash a password
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(password)
+            });
+
+            context.SaveChanges();
+            return true;
         }
 
         public User? Login(string username, string password)
         {
-            // context will be disposed of after usage
-            using (var context = contextFactory.CreateDbContext())
+            var user = context.Users.SingleOrDefault(u => u.Username == username);
+
+            if (user is null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
             {
-                var user = context.Users.SingleOrDefault(u => u.Username == username);
-
-                if (user is null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
-                {
-                    return null;
-                }
-
-                sessionManager.SetUser(user);
-                return user;
+                return null;
             }
+
+            return user;
         }
     }
 }

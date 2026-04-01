@@ -5,7 +5,7 @@ using WpfApp1.Models;
 
 namespace WpfApp1.Services
 {
-    interface IAuthService
+    public interface IAuthService
     {
         public bool Register(string username, string password);
 
