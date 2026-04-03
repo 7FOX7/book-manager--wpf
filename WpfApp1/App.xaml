@@ -16,5 +16,8 @@
         <DataTemplate DataType="{x:Type vm:HomeViewModel}">
             <views:HomeView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AddEditBookViewModel}">
+            <views:AddEditBookView/>
+        </DataTemplate>
     </Application.Resources>
 </Application>
