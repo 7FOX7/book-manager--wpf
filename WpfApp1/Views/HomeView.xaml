@@ -5,13 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views" 
         xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:HomeViewModel}"
-             mc:Ignorable="d"
+        mc:Ignorable="d"
         >
-    <Grid Background="White">
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320" Height="220">
-            <TextBlock Text="Home"
-               FontSize="28" FontWeight="Bold"
-               HorizontalAlignment="Center" Margin="0,0,0,6"/>
-        </StackPanel>
+    <Grid Background="#F8FAFC">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,14">
+            <Grid>
+                <TextBlock Text="My Books" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="+ Add Book"
+                    Command="{Binding AddBookCommand}"
+                    HorizontalAlignment="Right"
+                    Height="36" Padding="18,0"
+                    Background="#2563EB" Foreground="White"
+                    BorderThickness="0" Cursor="Hand" FontSize="13"
+                />
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

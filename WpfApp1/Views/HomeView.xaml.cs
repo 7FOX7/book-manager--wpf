@@ -21,5 +21,7 @@ namespace WpfApp1.Views
         {
             InitializeComponent();
         }
+
+        // No need to bind the context here (data template is handling it for us)
     }
 }
