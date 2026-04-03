@@ -12,12 +12,14 @@ namespace WpfApp1.Services
     {
         private readonly AppDbContext context;
 
+        public User? CurrentUser { get; private set; }
+
         public AuthService() { }
 
         public AuthService(AppDbContext context) 
         {
             this.context = context; 
-        }
+        } 
 
         public bool Register(string username, string password)
         {
@@ -27,14 +29,14 @@ namespace WpfApp1.Services
                 return false;
             }
 
-            context.Users.Add(new User
-            {
-                Username = username,
-                // hash a password
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(password)
-            });
+            User newUser = new() { Username = username, PasswordHash = BCrypt.Net.BCrypt.HashPassword(password) }; 
+
+            context.Users.Add(newUser);
 
             context.SaveChanges();
+
+            // set a current user
+            CurrentUser = newUser; 
             return true;
         }
 
@@ -47,6 +49,8 @@ namespace WpfApp1.Services
                 return null;
             }
 
+            // set a current user
+            CurrentUser = user; 
             return user;
         }
     }
