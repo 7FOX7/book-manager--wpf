@@ -4,75 +4,113 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views"
-        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:AddEditBookViewModel}"
+        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" 
+        xmlns:converters="clr-namespace:WpfApp1.Converters"
+        d:DataContext="{d:DesignInstance Type=viewmodels:AddEditBookViewModel}"
         mc:Ignorable="d">
-    <Grid>
-        <StackPanel Margin="28,24" Background="White">
+    
+    <UserControl.Resources>
+        <converters:EnumDisplayNameConverter x:Key="Converter"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20" Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
 
             <!-- Title -->
-            <TextBlock Text="Title *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding Title}"
-             Padding="10,7" Height="36" Margin="0,0,0,14" BorderBrush="#CCCCCC"/>
+            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Title *" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,6"/>
+            <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Title}"
+             Padding="10,7" Height="36" Margin="0,0,0,14" 
+             BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
             <!-- Author -->
-            <TextBlock Text="Author *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding Author}"
-             Padding="10,7" Height="36" Margin="0,0,0,14" BorderBrush="#CCCCCC"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Author *" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,8,6"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Genre *" FontWeight="SemiBold" Foreground="#1F2937" Margin="8,0,0,6"/>
+            
+            <TextBox Grid.Row="3" Grid.Column="0" Text="{Binding Author}"
+             Padding="10,7" Height="36" Margin="0,0,8,14"
+             BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Genre}"
+             Padding="10,7" Height="36" Margin="8,0,0,14"
+             BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
-            <!-- Genre -->
-            <TextBlock Text="Genre *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding Genre}"
-             Padding="10,7" Height="36" Margin="0,0,0,14" BorderBrush="#CCCCCC"/>
-
-            <!-- Status -->
-            <TextBlock Text="Status" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <ComboBox ItemsSource="{Binding StatusOptions}"
+            <!-- Status and Rating -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Status" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,8,6"/>
+            
+            <TextBlock Grid.Row="4" Grid.Column="1" Text="Rating" FontWeight="SemiBold" Foreground="#1F2937" Margin="8,0,0,6"/>
+            
+            <ComboBox Grid.Row="5" Grid.Column="0" ItemsSource="{Binding StatusOptions}"
               SelectedItem="{Binding SelectedStatus}"
-              Height="36" Padding="8,0" Margin="0,0,0,14" BorderBrush="#CCCCCC">
+              Height="36" Padding="8,0" Margin="0,0,8,14"
+              BorderBrush="#D1D5DB" BorderThickness="1" Background="White">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock Text="{Binding Converter={StaticResource EnumDisplayNameConverter}}"/>
+                        <TextBlock Text="{Binding Converter={StaticResource Converter}}"/>
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-
-            <!-- Rating -->
-            <TextBlock Text="Rating" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <ComboBox ItemsSource="{Binding RatingOptions}"
+            <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding RatingOptions}"
               SelectedItem="{Binding SelectedRating}"
-              Height="36" Padding="8,0" Margin="0,0,0,14" BorderBrush="#CCCCCC"/>
+              Height="36" Padding="8,0" Margin="8,0,0,14"
+              BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
             <!-- Notes -->
-            <TextBlock Text="Notes" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding Notes}"
-             Height="80" Padding="10,7" Margin="0,0,0,14"
+            <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Text="Notes" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,6"/>
+            <TextBox Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Notes}"
+             Height="100" Padding="10,7" Margin="0,0,0,14"
              TextWrapping="Wrap" AcceptsReturn="True"
-             VerticalScrollBarVisibility="Auto" BorderBrush="#CCCCCC"/>
+             VerticalScrollBarVisibility="Auto"
+             BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
             <!-- Cover URL -->
-            <TextBlock Text="Cover URL" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding CoverUrl}"
-             Padding="10,7" Height="36" Margin="0,0,0,20" BorderBrush="#CCCCCC"/>
+            <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Text="Cover URL" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,6"/>
+            <TextBox Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding CoverUrl}"
+             Padding="10,7" Height="36" Margin="0,0,0,14"
+             BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
-            <!-- Validation error -->
-            <TextBlock Text="{Binding ErrorMessage}"
-               Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <!-- Validation Error -->
+            <TextBlock Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}"
+               Foreground="#DC2626" TextWrapping="Wrap" Margin="0,0,0,14" FontSize="12"/>
+
+            <!-- Spacer -->
+            <Grid Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Height="10"/>
 
             <!-- Action buttons -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
+            <StackPanel Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Cancel"
-                Command="{Binding CancelCommand}"
-                Height="36" Width="90"
-                Background="#F1F5F9" Foreground="#374151"
-                BorderThickness="1" BorderBrush="#CBD5E1"
-                Cursor="Hand" Margin="0,0,10,0"/>
+                    Command="{Binding CancelCommand}"
+                    Height="36" Width="90"
+                    Background="#F3F4F6" Foreground="#374151"
+                    BorderThickness="1" BorderBrush="#D1D5DB"
+                    Cursor="Hand" Margin="0,0,10,0"
+                    FontWeight="Medium"/>
                 <Button Content="Save"
-                Command="{Binding SaveCommand}"
-                Height="36" Width="90"
-                Background="#2563EB" Foreground="White"
-                BorderThickness="0" Cursor="Hand"/>
+                    Command="{Binding SaveCommand}"
+                    Height="36" Width="90"
+                    Background="#2563EB" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"
+                    FontWeight="Medium"/>
             </StackPanel>
-
-        </StackPanel>
-    </Grid>
+        </Grid>
+    </ScrollViewer>
 </UserControl>

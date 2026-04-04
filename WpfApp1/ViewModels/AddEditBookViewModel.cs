@@ -30,6 +30,13 @@ namespace WpfApp1.ViewModels
         [ObservableProperty]
         private string? coverUrl;
 
+        [ObservableProperty]
+        private string errorMessage = string.Empty;
+
+        public static IEnumerable<StatusType> StatusOptions => Enum.GetValues<StatusType>();
+
+        public static List<int> RatingOptions => [ 1, 2, 3, 4, 5 ]; 
+
         public void PopulateFields(Book bookToEdit)
         {
             if (bookToEdit is not null)
