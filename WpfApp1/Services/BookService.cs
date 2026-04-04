@@ -19,5 +19,17 @@ namespace WpfApp1.Services
         {
             return [.. context.Books.Where(b => b.UserID == userId)];
         }
+
+        public void DeleteBook(int bookId)
+        {
+            try
+            {
+                Book toDelete = context.Books.Find(bookId) ?? throw new ArgumentException($"Can't find a book with id: ${bookId}");
+
+                context.Books.Remove(toDelete); 
+                context.SaveChanges();
+            }
+            catch (ArgumentException) { }
+        }
     }
 }

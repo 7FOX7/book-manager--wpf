@@ -8,5 +8,7 @@ namespace WpfApp1.Services
     public interface IBookService
     {
         List<Book> GetBooksById(int userId);
+
+        void DeleteBook(int bookId); 
     }
 }

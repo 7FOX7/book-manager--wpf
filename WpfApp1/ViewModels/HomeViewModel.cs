@@ -3,7 +3,10 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Security.Principal;
 using System.Text;
+using System.Windows;
+using System.Windows.Controls.Primitives;
 using WpfApp1.Models;
 using WpfApp1.Services;
 
@@ -49,6 +52,20 @@ namespace WpfApp1.ViewModels
             if (book is null) return;
 
             EditBookRequested?.Invoke(book);
+        }
+
+        [RelayCommand]
+        private void DeleteBook(Book book)
+        {
+            if (book is null) return;
+
+            MessageBoxResult result = MessageBox.Show("The book will permanently be deleted.", "Are you sure?", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                this.bookService.DeleteBook(book.ID);
+                LoadBooks();
+            }
         }
     }
 }
