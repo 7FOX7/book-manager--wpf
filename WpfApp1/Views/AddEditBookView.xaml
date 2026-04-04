@@ -88,10 +88,6 @@
              Padding="10,7" Height="36" Margin="0,0,0,14"
              BorderBrush="#D1D5DB" BorderThickness="1" Background="White"/>
 
-            <!-- Validation Error -->
-            <TextBlock Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}"
-               Foreground="#DC2626" TextWrapping="Wrap" Margin="0,0,0,14" FontSize="12"/>
-
             <!-- Spacer -->
             <Grid Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" Height="10"/>
 
