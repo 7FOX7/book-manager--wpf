@@ -153,7 +153,7 @@ namespace WpfApp1.ViewModels
                 });
             }
 
-            MessageBox.Show("Book details were saved successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Book details were saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
             Reset(); 
             CancelRequested?.Invoke(); 
