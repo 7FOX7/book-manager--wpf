@@ -1,14 +1,25 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
+using System.Printing;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Windows;
 using WpfApp1.Models;
+using WpfApp1.Services;
 
 namespace WpfApp1.ViewModels
 {
     public partial class AddEditBookViewModel : ObservableObject
     {
+        private readonly IAuthService authService;
+
+        private readonly IBookService bookService;
+
+        [ObservableProperty]
+        private int bookId = 0; 
+
         [ObservableProperty]
         private string title = string.Empty;
 
@@ -19,7 +30,7 @@ namespace WpfApp1.ViewModels
         private string genre = string.Empty;
 
         [ObservableProperty]
-        private StatusType selectedStatus;
+        private StatusType selectedStatus = StatusType.WantToRead;
 
         [ObservableProperty]
         private int? selectedRating;
@@ -30,17 +41,30 @@ namespace WpfApp1.ViewModels
         [ObservableProperty]
         private string? coverUrl;
 
-        [ObservableProperty]
-        private string errorMessage = string.Empty;
+        // will be invoked when a user clicks 'Cancel' button
+        // when invoked - will navigate a user back to Home View
+        public event Action? CancelRequested; 
 
         public static IEnumerable<StatusType> StatusOptions => Enum.GetValues<StatusType>();
 
-        public static List<int> RatingOptions => [ 1, 2, 3, 4, 5 ]; 
+        public static List<int> RatingOptions => [ 1, 2, 3, 4, 5 ];
 
-        public void PopulateFields(Book bookToEdit)
+        // if we're adding a new book, this value will be false. when editing - true
+        private bool isEdit = false; 
+
+        public AddEditBookViewModel(IAuthService authService, IBookService bookService)
         {
+            this.authService = authService;
+            this.bookService = bookService;
+        }
+
+        public void PopulateFields(bool isEdit, Book? bookToEdit = null)
+        {
+            this.isEdit = isEdit; 
+
             if (bookToEdit is not null)
-            { 
+            {
+                BookId = bookToEdit.ID; 
                 Title = bookToEdit.Title;
                 Author = bookToEdit.Author;
                 Genre = bookToEdit.Genre;
@@ -49,6 +73,90 @@ namespace WpfApp1.ViewModels
                 Notes = bookToEdit.Notes;
                 CoverUrl = bookToEdit.CoverUrl;
             }
+        }
+
+        public void Reset()
+        {
+            BookId = 0; 
+            Title = string.Empty;
+            Author = string.Empty;
+            Genre = string.Empty;
+            SelectedStatus = StatusType.WantToRead;
+            SelectedRating = null;
+            Notes = string.Empty;
+            CoverUrl = string.Empty;
+        }
+
+        [RelayCommand]
+        private void Cancel()
+        {
+            Reset(); 
+            CancelRequested?.Invoke();
+        }
+
+        [RelayCommand]
+        private void Save()
+        {
+            string errorMessage = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(Title.Trim()))
+            {
+                errorMessage += "Make sure to enter a book title\n";
+            }
+
+            if (string.IsNullOrWhiteSpace(Author.Trim()))
+            {
+                errorMessage += "Make sure to enter a book author\n";
+            }
+
+            if (string.IsNullOrWhiteSpace(Genre.Trim()))
+            {
+                errorMessage += "Make sure to enter a book genre\n"; 
+            }
+
+            // show an error message window
+            if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                MessageBox.Show(errorMessage, "Save failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return; 
+            }
+
+           
+            if (isEdit == true)
+            {
+                bookService.UpdateBook(new Book
+                {
+                    ID = BookId,
+                    Title = Title,
+                    Author = Author,
+                    Genre = Genre,
+                    Status = SelectedStatus,
+                    Rating = SelectedRating,
+                    Notes = Notes,
+                    CoverUrl = CoverUrl,
+                    UserID = this.authService.CurrentUser!.ID
+                }); 
+            }
+
+            else
+            {
+                bookService.AddBook(new Book
+                {
+                    Title = Title,
+                    Author = Author,
+                    Genre = Genre,
+                    Status = SelectedStatus,
+                    Rating = SelectedRating,
+                    Notes = Notes,
+                    CoverUrl = CoverUrl,
+                    UserID = this.authService.CurrentUser!.ID
+                });
+            }
+
+            MessageBox.Show("Book details were saved successfully", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            Reset(); 
+            CancelRequested?.Invoke(); 
         }
     }
 }

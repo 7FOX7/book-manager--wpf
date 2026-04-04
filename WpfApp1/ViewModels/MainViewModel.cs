@@ -37,15 +37,26 @@ namespace WpfApp1.ViewModels
             {
                 CurrentViewModel = this.homeViewModel;
                 this.homeViewModel.LoadBooks();
+            };
+
+            this.homeViewModel.AddBookRequested += (isEdit) =>
+            {
+                CurrentViewModel = this.addEditBookViewModel;
+                this.addEditBookViewModel.PopulateFields(isEdit); 
             }; 
 
-            this.homeViewModel.AddEditBookRequested += () => CurrentViewModel = this.addEditBookViewModel;
-
-            this.homeViewModel.EditBookRequested += (book) =>
+            this.homeViewModel.EditBookRequested += (isEdit, book) =>
             {
+                CurrentViewModel = this.addEditBookViewModel;
                 // will populate fields on the current instance
-                this.addEditBookViewModel.PopulateFields(book);
-                CurrentViewModel = this.addEditBookViewModel; 
+                this.addEditBookViewModel.PopulateFields(isEdit, book);
+            };
+
+            this.addEditBookViewModel.CancelRequested += () =>
+            {
+                CurrentViewModel = this.homeViewModel;
+                // refresh books
+                this.homeViewModel.LoadBooks();
             }; 
             // set a default view
             CurrentViewModel = this.loginViewModel;

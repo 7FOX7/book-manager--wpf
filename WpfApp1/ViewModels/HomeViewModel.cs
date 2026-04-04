@@ -17,13 +17,13 @@ namespace WpfApp1.ViewModels
         private readonly IAuthService authService; 
 
         private readonly IBookService bookService;
-        // will be invoked when a user clicks 'Register' button
+        // will be invoked when a user clicks 'Add' button
         // when invoked - will show a user 'AddEdit' View
-        public event Action? AddEditBookRequested;
+        public event Action<bool>? AddBookRequested;
 
         // will be invoked when a user clicks 'Edit' button for a certain book
         // when invoked - will use info from the clicked book to fill the form
-        public event Action<Book>? EditBookRequested; 
+        public event Action<bool, Book>? EditBookRequested; 
 
         [ObservableProperty]
         private ObservableCollection<Book> books = [];
@@ -43,7 +43,7 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void AddBook()
         {
-            AddEditBookRequested?.Invoke();
+            AddBookRequested?.Invoke(false);
         }
 
         [RelayCommand]
@@ -51,7 +51,7 @@ namespace WpfApp1.ViewModels
         {
             if (book is null) return;
 
-            EditBookRequested?.Invoke(book);
+            EditBookRequested?.Invoke(true, book);
         }
 
         [RelayCommand]
