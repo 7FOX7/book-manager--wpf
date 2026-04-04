@@ -26,12 +26,27 @@ namespace WpfApp1.ViewModels
 
             // will always be listening for the event to fire. when fires - set current page to a certain view model => change the actual view
             this.loginViewModel.RegisterRequested += () => CurrentViewModel = this.registerViewModel;
-            this.loginViewModel.LoginSuccess += () => CurrentViewModel = this.homeViewModel;
+            this.loginViewModel.LoginSuccess += () =>
+            {
+                CurrentViewModel = this.homeViewModel;
+                this.homeViewModel.LoadBooks(); 
+            }; 
 
             this.registerViewModel.LoginRequested += () => CurrentViewModel = this.loginViewModel;
-            this.registerViewModel.RegisterSuccess += () => CurrentViewModel = this.homeViewModel;
+            this.registerViewModel.RegisterSuccess += () =>
+            {
+                CurrentViewModel = this.homeViewModel;
+                this.homeViewModel.LoadBooks();
+            }; 
 
-            this.homeViewModel.AddEditBookRequested += () => CurrentViewModel = this.addEditBookViewModel; 
+            this.homeViewModel.AddEditBookRequested += () => CurrentViewModel = this.addEditBookViewModel;
+
+            this.homeViewModel.EditBookRequested += (book) =>
+            {
+                // will populate fields on the current instance
+                this.addEditBookViewModel.PopulateFields(book);
+                CurrentViewModel = this.addEditBookViewModel; 
+            }; 
             // set a default view
             CurrentViewModel = this.loginViewModel;
         }
