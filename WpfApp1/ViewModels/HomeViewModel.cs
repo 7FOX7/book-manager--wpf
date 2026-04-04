@@ -2,20 +2,53 @@
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
+using WpfApp1.Models;
+using WpfApp1.Services;
 
 namespace WpfApp1.ViewModels
 {
     public partial class HomeViewModel : ObservableObject
     {
+        private readonly IAuthService authService; 
+
+        private readonly IBookService bookService;
         // will be invoked when a user clicks 'Register' button
         // when invoked - will show a user 'AddEdit' View
-        public event Action? AddEditBookRequested; 
-        
+        public event Action? AddEditBookRequested;
+
+        // will be invoked when a user clicks 'Edit' button for a certain book
+        // when invoked - will use info from the clicked book to fill the form
+        public event Action<Book>? EditBookRequested; 
+
+        [ObservableProperty]
+        private ObservableCollection<Book> books = [];
+
+        public HomeViewModel(IAuthService authService, IBookService bookService) 
+        { 
+            this.authService = authService;
+            this.bookService = bookService;
+        }
+
+        public void LoadBooks()
+        {
+            // get all books for the current user(if there's a user) 
+            Books = this.authService.CurrentUser is not null ? new(this.bookService.GetBooksById(this.authService.CurrentUser.ID)) : [];
+        }
+
         [RelayCommand]
         private void AddBook()
         {
             AddEditBookRequested?.Invoke();
+        }
+
+        [RelayCommand]
+        private void EditBook(Book book)
+        {
+            if (book is null) return;
+
+            EditBookRequested?.Invoke(book);
         }
     }
 }

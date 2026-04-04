@@ -20,8 +20,7 @@ namespace WpfApp1.Views
         public HomeView()
         {
             InitializeComponent();
-        }
-
+        } 
         // No need to bind the context here (data template is handling it for us)
     }
 }

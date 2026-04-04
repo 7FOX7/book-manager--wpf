@@ -4,9 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1.Views" 
-        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:HomeViewModel}"
+        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" 
+        xmlns:converters="clr-namespace:WpfApp1.Converters"     
+        d:DataContext="{d:DesignInstance Type=viewmodels:HomeViewModel}"
         mc:Ignorable="d"
         >
+
+    <UserControl.Resources>
+        <converters:EnumDisplayNameConverter x:Key="Converter"/>
+    </UserControl.Resources>
+    
     <Grid Background="#F8FAFC">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -26,5 +33,74 @@
                 />
             </Grid>
         </Border>
+
+        <DataGrid Grid.Row="1"
+            ItemsSource="{Binding Books}"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False"
+            IsReadOnly="True"
+            GridLinesVisibility="Horizontal"
+            BorderThickness="0"
+            Background="White"
+            RowBackground="White"
+            AlternatingRowBackground="#F8FAFC"
+            ColumnHeaderHeight="40"
+            RowHeight="54"
+            Margin="16,12"
+            SelectionMode="Single"
+            HeadersVisibility="Column"
+        >
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Cover" Width="60" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding CoverUrl}"
+                               Height="44" Width="32"
+                               Stretch="UniformToFill"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Title"  Binding="{Binding Title}"  Width="*"/>
+                <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="160"/>
+                <DataGridTextColumn Header="Genre"  Binding="{Binding Genre}"  Width="120"/>
+
+                <DataGridTextColumn Header="Status" Binding="{Binding Status, Converter={StaticResource Converter}}" Width="140" />
+
+                <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="65"/>
+
+                <DataGridTemplateColumn Header="Actions" Width="150" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                                <!-- Call 'EditBook' on a HomeViewModel, not Book -->
+                                    <Button Content="Edit"
+                                            Command="{Binding DataContext.EditBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            Height="28" Padding="12,0"
+                                            Background="#2563EB" Foreground="White"
+                                            BorderThickness="0" Cursor="Hand"
+                                            Margin="0,0,6,0" FontSize="12"/>
+                                
+                                <!-- Call 'DeleteBook' on a HomeViewModel, not Book -->
+                                    <Button Content="Delete"
+                                            Command="{Binding DataContext.DeleteBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            Height="28" Padding="12,0"
+                                            Background="#EF4444" Foreground="White"
+                                            BorderThickness="0" Cursor="Hand"
+                                            FontSize="12"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </UserControl>
