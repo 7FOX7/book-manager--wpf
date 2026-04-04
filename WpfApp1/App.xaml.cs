@@ -27,6 +27,7 @@ namespace WpfApp1
             services.AddDbContext<AppDbContext>();
 
             services.AddSingleton<IAuthService, AuthService>();
+            services.AddSingleton<IBookService, BookService>();
 
             services.AddSingleton<LoginViewModel>();
             services.AddSingleton<RegisterViewModel>();
