@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WpfApp1.Data;
@@ -18,6 +19,31 @@ namespace WpfApp1.Services
         public List<Book> GetBooksById(int userId)
         {
             return [.. context.Books.Where(b => b.UserID == userId)];
+        }
+
+        public void AddBook(Book book)
+        {
+            context.Books.Add(book);
+            context.SaveChanges();
+        }
+
+        public void UpdateBook(Book book)
+        {
+            try
+            {
+                var existingBook = context.Books.FirstOrDefault(b => b.ID == book.ID);
+
+                if (existingBook != null)
+                {
+                    context.Entry(existingBook).State = EntityState.Detached;
+                }
+
+                context.Books.Update(book);
+
+                context.SaveChanges();
+            }
+
+            catch (Exception) { }
         }
 
         public void DeleteBook(int bookId)
