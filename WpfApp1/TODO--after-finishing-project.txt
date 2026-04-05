@@ -1,0 +1,1 @@
+﻿1. Replace a complex 'EnumDisplayNameConverter' with a custom 'EnumHelper' when working with StatusType and other similar enums where possible
