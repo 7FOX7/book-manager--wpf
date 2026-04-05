@@ -100,6 +100,18 @@
                     BorderThickness="1"
                     ItemsSource="{Binding GenreOptions}"
                     SelectedItem="{Binding SelectedGenre}" />
+
+                <!--  Status filter  -->
+                <ComboBox
+                    Width="180"
+                    Height="34"
+                    Margin="12,0,0,0"
+                    Padding="8,0"
+                    Background="White"
+                    BorderBrush="#D1D5DB"
+                    BorderThickness="1"
+                    ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding SelectedStatus}" />
             </StackPanel>
         </Border>
 
