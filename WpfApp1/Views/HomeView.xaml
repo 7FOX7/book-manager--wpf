@@ -1,100 +1,191 @@
-﻿<UserControl x:Class="WpfApp1.Views.HomeView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfApp1.Views" 
-        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" 
-        xmlns:converters="clr-namespace:WpfApp1.Converters"     
-        d:DataContext="{d:DesignInstance Type=viewmodels:HomeViewModel}"
-        mc:Ignorable="d"
-        >
+﻿<UserControl
+    x:Class="WpfApp1.Views.HomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:WpfApp1.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WpfApp1.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:HomeViewModel}"
+    mc:Ignorable="d">
 
     <UserControl.Resources>
-        <converters:EnumDisplayNameConverter x:Key="Converter"/>
+        <converters:EnumDisplayNameConverter x:Key="Converter" />
     </UserControl.Resources>
-    
+
     <Grid Background="#F8FAFC">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Header -->
-        <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,14">
+        <!--  Header  -->
+        <Border
+            Grid.Row="0"
+            Padding="24,14"
+            Background="White"
+            BorderBrush="#E2E8F0"
+            BorderThickness="0,0,0,1">
             <Grid>
-                <TextBlock Text="My Books" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
-                <Button Content="+ Add Book"
-                    Command="{Binding AddBookCommand}"
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="Bold"
+                    Text="My Books" />
+                <Button
+                    Height="36"
+                    Padding="18,0"
                     HorizontalAlignment="Right"
-                    Height="36" Padding="18,0"
-                    Background="#2563EB" Foreground="White"
-                    BorderThickness="0" Cursor="Hand" FontSize="13"
-                />
+                    Background="#2563EB"
+                    BorderThickness="0"
+                    Command="{Binding AddBookCommand}"
+                    Content="+ Add Book"
+                    Cursor="Hand"
+                    FontSize="13"
+                    Foreground="White" />
             </Grid>
         </Border>
 
-        <DataGrid Grid.Row="1"
-            ItemsSource="{Binding Books}"
+        <!--  Search and Filter Bar  -->
+        <Border
+            Grid.Row="1"
+            Padding="24,10"
+            Background="White"
+            BorderBrush="#E2E8F0"
+            BorderThickness="0,0,0,1">
+
+            <StackPanel Orientation="Horizontal">
+                <!--  Search TextBox with placeholder  -->
+                <Grid Width="260">
+                    <TextBox
+                        x:Name="SearchBox"
+                        Height="34"
+                        Padding="10,7"
+                        Background="White"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <!--  Placeholder  -->
+                    <TextBlock
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="#9CA3AF"
+                        IsHitTestVisible="False"
+                        Text="Search by title...">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!--  Books  -->
+        <DataGrid
+            Grid.Row="2"
+            Margin="16,12"
+            AlternatingRowBackground="#F8FAFC"
             AutoGenerateColumns="False"
+            Background="White"
+            BorderThickness="0"
             CanUserAddRows="False"
             CanUserDeleteRows="False"
-            IsReadOnly="True"
-            GridLinesVisibility="Horizontal"
-            BorderThickness="0"
-            Background="White"
-            RowBackground="White"
-            AlternatingRowBackground="#F8FAFC"
             ColumnHeaderHeight="40"
-            RowHeight="54"
-            Margin="16,12"
-            SelectionMode="Single"
+            GridLinesVisibility="Horizontal"
             HeadersVisibility="Column"
-        >
+            IsReadOnly="True"
+            ItemsSource="{Binding FilteredBooks}"
+            RowBackground="White"
+            RowHeight="54"
+            SelectionMode="Single">
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="Cover" Width="60" CanUserSort="False">
+                <DataGridTemplateColumn
+                    Width="60"
+                    CanUserSort="False"
+                    Header="Cover">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Image Source="{Binding CoverUrl}"
-                               Height="44" Width="32"
-                               Stretch="UniformToFill"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center"/>
+                            <Image
+                                Width="32"
+                                Height="44"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Source="{Binding CoverUrl}"
+                                Stretch="UniformToFill" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTextColumn Header="Title"  Binding="{Binding Title}"  Width="*"/>
-                <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="160"/>
-                <DataGridTextColumn Header="Genre"  Binding="{Binding Genre}"  Width="120"/>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Title}"
+                    Header="Title" />
+                <DataGridTextColumn
+                    Width="160"
+                    Binding="{Binding Author}"
+                    Header="Author" />
+                <DataGridTextColumn
+                    Width="120"
+                    Binding="{Binding Genre}"
+                    Header="Genre" />
 
-                <DataGridTextColumn Header="Status" Binding="{Binding Status, Converter={StaticResource Converter}}" Width="140" />
+                <DataGridTextColumn
+                    Width="140"
+                    Binding="{Binding Status, Converter={StaticResource Converter}}"
+                    Header="Status" />
 
-                <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="65"/>
+                <DataGridTextColumn
+                    Width="65"
+                    Binding="{Binding Rating}"
+                    Header="Rating" />
 
-                <DataGridTemplateColumn Header="Actions" Width="150" CanUserSort="False">
+                <DataGridTemplateColumn
+                    Width="150"
+                    CanUserSort="False"
+                    Header="Actions">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal"
+                            <StackPanel
+                                HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                HorizontalAlignment="Center">
-                                <!-- Call 'EditBook' on a HomeViewModel, not Book -->
-                                    <Button Content="Edit"
-                                            Command="{Binding DataContext.EditBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                            CommandParameter="{Binding}"
-                                            Height="28" Padding="12,0"
-                                            Background="#2563EB" Foreground="White"
-                                            BorderThickness="0" Cursor="Hand"
-                                            Margin="0,0,6,0" FontSize="12"/>
-                                
-                                <!-- Call 'DeleteBook' on a HomeViewModel, not Book -->
-                                    <Button Content="Delete"
-                                            Command="{Binding DataContext.DeleteBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                            CommandParameter="{Binding}"
-                                            Height="28" Padding="12,0"
-                                            Background="#EF4444" Foreground="White"
-                                            BorderThickness="0" Cursor="Hand"
-                                            FontSize="12"/>
+                                Orientation="Horizontal">
+                                <!--  Call 'EditBook' on a HomeViewModel, not Book  -->
+                                <Button
+                                    Height="28"
+                                    Margin="0,0,6,0"
+                                    Padding="12,0"
+                                    Background="#2563EB"
+                                    BorderThickness="0"
+                                    Command="{Binding DataContext.EditBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Edit"
+                                    Cursor="Hand"
+                                    FontSize="12"
+                                    Foreground="White" />
+
+                                <!--  Call 'DeleteBook' on a HomeViewModel, not Book  -->
+                                <Button
+                                    Height="28"
+                                    Padding="12,0"
+                                    Background="#EF4444"
+                                    BorderThickness="0"
+                                    Command="{Binding DataContext.DeleteBookCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Delete"
+                                    Cursor="Hand"
+                                    FontSize="12"
+                                    Foreground="White" />
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

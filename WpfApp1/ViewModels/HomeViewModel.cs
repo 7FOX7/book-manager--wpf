@@ -25,8 +25,13 @@ namespace WpfApp1.ViewModels
         // when invoked - will use info from the clicked book to fill the form
         public event Action<bool, Book>? EditBookRequested; 
 
+        private List<Book> allBooks = [];
+
         [ObservableProperty]
-        private ObservableCollection<Book> books = [];
+        private ObservableCollection<Book> filteredBooks = [];
+
+        [ObservableProperty]
+        private string searchText = string.Empty;
 
         public HomeViewModel(IAuthService authService, IBookService bookService) 
         { 
@@ -34,10 +39,26 @@ namespace WpfApp1.ViewModels
             this.bookService = bookService;
         }
 
+        partial void OnSearchTextChanged(string value)
+        {
+            FilteredBooks = new ObservableCollection<Book>(allBooks);
+
+            if (!string.IsNullOrWhiteSpace(SearchText))
+            {
+                var filtered = FilteredBooks.Where(b => b.Title.ToLower().Contains(SearchText.ToLower())).ToList();
+                FilteredBooks = new ObservableCollection<Book>(filtered);
+            } 
+        }
+
         public void LoadBooks()
         {
             // get all books for the current user(if there's a user) 
-            Books = this.authService.CurrentUser is not null ? new(this.bookService.GetBooksById(this.authService.CurrentUser.ID)) : [];
+            allBooks = this.authService.CurrentUser is not null ? new(this.bookService.GetBooksById(this.authService.CurrentUser.ID)) : [];
+
+            // make sure the field is empty when navigating to Home View
+            SearchText = string.Empty;
+            // will be showing all books when first navigated
+            FilteredBooks = new ObservableCollection<Book>(allBooks);  
         }
 
         [RelayCommand]
