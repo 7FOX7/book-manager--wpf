@@ -23,12 +23,18 @@ namespace WpfApp1.ViewModels
 
         // will be invoked when a user clicks 'Edit' button for a certain book
         // when invoked - will use info from the clicked book to fill the form
-        public event Action<bool, Book>? EditBookRequested; 
+        public event Action<bool, Book>? EditBookRequested;
 
         private List<Book> allBooks = [];
 
         [ObservableProperty]
         private ObservableCollection<Book> filteredBooks = [];
+
+        [ObservableProperty]
+        private ObservableCollection<string> genreOptions = [];
+
+        [ObservableProperty]
+        private string selectedGenre = "All";
 
         [ObservableProperty]
         private string searchText = string.Empty;
@@ -39,15 +45,25 @@ namespace WpfApp1.ViewModels
             this.bookService = bookService;
         }
 
-        partial void OnSearchTextChanged(string value)
+        partial void OnSearchTextChanged(string value) => ApplyFilters(); 
+
+        partial void OnSelectedGenreChanged(string? oldValue, string newValue) => ApplyFilters(); 
+
+        private void ApplyFilters()
         {
-            FilteredBooks = new ObservableCollection<Book>(allBooks);
+            List<Book> filtered = allBooks; 
 
             if (!string.IsNullOrWhiteSpace(SearchText))
             {
-                var filtered = FilteredBooks.Where(b => b.Title.ToLower().Contains(SearchText.ToLower())).ToList();
-                FilteredBooks = new ObservableCollection<Book>(filtered);
-            } 
+                filtered = filtered.Where(b => b.Title.ToLower().Contains(SearchText.ToLower())).ToList();
+            }
+            // if a certain genre is selected
+            if (!string.IsNullOrWhiteSpace(SelectedGenre) && SelectedGenre != GenreOptions[0])
+            {
+                filtered = filtered.Where(b => b.Genre == SelectedGenre).ToList();
+            }
+
+            FilteredBooks = new ObservableCollection<Book>(filtered); 
         }
 
         public void LoadBooks()
@@ -55,8 +71,13 @@ namespace WpfApp1.ViewModels
             // get all books for the current user(if there's a user) 
             allBooks = this.authService.CurrentUser is not null ? new(this.bookService.GetBooksById(this.authService.CurrentUser.ID)) : [];
 
+            GenreOptions = new ObservableCollection<string>(new[] {"All"}.Concat(allBooks.Select(b => b.Genre)));
+
             // make sure the field is empty when navigating to Home View
             SearchText = string.Empty;
+
+            SelectedGenre = GenreOptions[0];
+
             // will be showing all books when first navigated
             FilteredBooks = new ObservableCollection<Book>(allBooks);  
         }

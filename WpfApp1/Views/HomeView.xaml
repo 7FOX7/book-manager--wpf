@@ -88,6 +88,18 @@
                         </TextBlock.Style>
                     </TextBlock>
                 </Grid>
+
+                <!--  Genre filter  -->
+                <ComboBox
+                    Width="160"
+                    Height="34"
+                    Margin="12,0,0,0"
+                    Padding="8,0"
+                    Background="White"
+                    BorderBrush="#D1D5DB"
+                    BorderThickness="1"
+                    ItemsSource="{Binding GenreOptions}"
+                    SelectedItem="{Binding SelectedGenre}" />
             </StackPanel>
         </Border>
 
