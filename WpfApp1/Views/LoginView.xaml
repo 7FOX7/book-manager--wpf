@@ -1,52 +1,80 @@
-﻿<UserControl x:Class="WpfApp1.Views.LoginView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfApp1.Views" 
-        xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:LoginViewModel}"
-             mc:Ignorable="d">
+﻿<UserControl
+    x:Class="WpfApp1.Views.LoginView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WpfApp1.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:LoginViewModel}"
+    mc:Ignorable="d">
     <Grid Background="White">
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320">
+        <StackPanel
+            Width="320"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
 
-            <TextBlock Text="Book Manager"
-                   FontSize="28" FontWeight="Bold"
-                   HorizontalAlignment="Center" Margin="0,0,0,6"/>
-            <TextBlock Text="Sign in to your account"
-                   FontSize="13" Foreground="Gray"
-                   HorizontalAlignment="Center" Margin="0,0,0,28"/>
+            <TextBlock
+                Margin="0,0,0,6"
+                HorizontalAlignment="Center"
+                FontSize="28"
+                FontWeight="Bold"
+                Text="Book Manager" />
+            <TextBlock
+                Margin="0,0,0,28"
+                HorizontalAlignment="Center"
+                FontSize="13"
+                Foreground="Gray"
+                Text="Sign in to your account" />
 
-            <TextBlock Text="Username" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <TextBox Text="{Binding Username}"
-                 Padding="10,7" Height="36" Margin="0,0,0,14" BorderBrush="#CCCCCC"/>
-
-            <TextBlock Text="Password" FontWeight="SemiBold" Margin="0,0,0,4"/>
-            <PasswordBox 
-                PasswordChanged="OnPasswordChanged"
-                Padding="10,7" 
-                Height="36" 
-                Margin="0,0,0,6" 
+            <TextBlock
+                Margin="0,0,0,4"
+                FontWeight="SemiBold"
+                Text="Username" />
+            <TextBox
+                Height="36"
+                Margin="0,0,0,14"
+                Padding="10,7"
                 BorderBrush="#CCCCCC"
-            />
+                Text="{Binding Username}" />
 
-            <TextBlock Text="{Binding ErrorMessage}"
-                   Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <TextBlock
+                Margin="0,0,0,4"
+                FontWeight="SemiBold"
+                Text="Password" />
+            <PasswordBox
+                Height="36"
+                Margin="0,0,0,6"
+                Padding="10,7"
+                BorderBrush="#CCCCCC"
+                PasswordChanged="OnPasswordChanged" />
 
-            <Button Content="Login"
+            <TextBlock
+                Margin="0,0,0,14"
+                Foreground="Red"
+                Text="{Binding ErrorMessage}"
+                TextWrapping="Wrap" />
+
+            <Button
+                Height="38"
+                Margin="0,0,0,14"
+                Background="#2563EB"
+                BorderThickness="0"
                 Command="{Binding LoginCommand}"
-                Height="38" Background="#2563EB" Foreground="White"
-                BorderThickness="0" Cursor="Hand" Margin="0,0,0,14"/>
+                Content="Login"
+                Cursor="Hand"
+                Foreground="White" />
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="Don't have an account? " Foreground="Gray"/>
-                <Button Content="Register here"
-                    Foreground="#2563EB"
-                    Cursor="Hand"
-                    Command="{Binding GoToRegisterCommand}"
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <TextBlock Foreground="Gray" Text="Don't have an account? " />
+                <Button
+                    Padding="0"
                     Background="Transparent"
                     BorderThickness="0"
-                    Padding="0"
-                    />
+                    Command="{Binding GoToRegisterCommand}"
+                    Content="Register here"
+                    Cursor="Hand"
+                    Foreground="#2563EB" />
             </StackPanel>
 
         </StackPanel>
