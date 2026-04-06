@@ -21,6 +21,11 @@ namespace WpfApp1.Services
             return [.. context.Books.Where(b => b.UserID == userId)];
         }
 
+        public Book? GetBookByTitleAndAuthor(string title, string author)
+        {
+            return context.Books.FirstOrDefault(b => b.Title == title && b.Author == author);
+        }
+
         public void AddBook(Book book)
         {
             context.Books.Add(book);

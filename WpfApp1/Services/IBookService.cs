@@ -9,6 +9,8 @@ namespace WpfApp1.Services
     {
         List<Book> GetBooksById(int userId);
 
+        Book? GetBookByTitleAndAuthor(string title, string author);
+
         void AddBook(Book book);
 
         void UpdateBook(Book book); 
