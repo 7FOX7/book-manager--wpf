@@ -1,1 +1,5 @@
 ﻿1. Replace a complex 'EnumDisplayNameConverter' with a custom 'EnumHelper' when working with StatusType and other similar enums where possible
+
+2. Move all enums like SearchStatus, and StatusType to 'Enums' folder
+
+3. Make text messages from MessageBox.Show() consistent (same caption, body text, etc.)
