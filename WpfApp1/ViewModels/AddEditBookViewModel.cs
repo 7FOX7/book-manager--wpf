@@ -43,7 +43,11 @@ namespace WpfApp1.ViewModels
 
         // will be invoked when a user clicks 'Cancel' button
         // when invoked - will navigate a user back to Home View
-        public event Action? CancelRequested; 
+        public event Action? CancelRequested;
+
+        // will be invoked when a user clicks 'Search Book Online' button
+        // when invoked - will navigate a user to SearchBookOnline View
+        public event Action? SearchBookOnlineRequested; 
 
         public static IEnumerable<StatusType> StatusOptions => Enum.GetValues<StatusType>();
 
@@ -75,7 +79,7 @@ namespace WpfApp1.ViewModels
             }
         }
 
-        public void Reset()
+        private void Reset()
         {
             BookId = 0; 
             Title = string.Empty;
@@ -157,6 +161,12 @@ namespace WpfApp1.ViewModels
 
             Reset(); 
             CancelRequested?.Invoke(); 
+        }
+
+        [RelayCommand]
+        private void SearchBookOnline()
+        {
+            SearchBookOnlineRequested?.Invoke(); 
         }
     }
 }
