@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using System.Configuration;
 using System.Data;
+using System.Net.Http;
 using System.Windows;
 using WpfApp1.Data;
 using WpfApp1.Services;
@@ -28,11 +29,15 @@ namespace WpfApp1
 
             services.AddSingleton<IAuthService, AuthService>();
             services.AddSingleton<IBookService, BookService>();
+            services.AddSingleton<IApiService, ApiService>();
+
+            services.AddSingleton<HttpClient>(); 
 
             services.AddSingleton<LoginViewModel>();
             services.AddSingleton<RegisterViewModel>();
             services.AddSingleton<HomeViewModel>();
             services.AddSingleton<AddEditBookViewModel>(); 
+            services.AddSingleton<SearchBookOnlineViewModel>();
             services.AddSingleton<MainViewModel>();
             // all views will be rendered in main view thank to CurrentViewModel. So, no need to register each view separately
             services.AddSingleton<MainWindow>();
