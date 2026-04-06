@@ -15,14 +15,16 @@ namespace WpfApp1.ViewModels
         private readonly LoginViewModel loginViewModel;
         private readonly RegisterViewModel registerViewModel; 
         private readonly HomeViewModel homeViewModel;
-        private readonly AddEditBookViewModel addEditBookViewModel; 
+        private readonly AddEditBookViewModel addEditBookViewModel;
+        private readonly SearchBookOnlineViewModel searchBookOnlineViewModel; 
 
-        public MainViewModel(LoginViewModel loginViewModel, RegisterViewModel registerViewModel, HomeViewModel homeViewModel, AddEditBookViewModel addEditBookViewModel)
+        public MainViewModel(LoginViewModel loginViewModel, RegisterViewModel registerViewModel, HomeViewModel homeViewModel, AddEditBookViewModel addEditBookViewModel, SearchBookOnlineViewModel searchBookOnlineViewModel)
         {
             this.loginViewModel = loginViewModel;
             this.registerViewModel = registerViewModel;
             this.homeViewModel = homeViewModel;
             this.addEditBookViewModel = addEditBookViewModel;
+            this.searchBookOnlineViewModel = searchBookOnlineViewModel;
 
             // will always be listening for the event to fire. when fires - set current page to a certain view model => change the actual view
             this.loginViewModel.RegisterRequested += () => CurrentViewModel = this.registerViewModel;
@@ -57,7 +59,18 @@ namespace WpfApp1.ViewModels
                 CurrentViewModel = this.homeViewModel;
                 // refresh books
                 this.homeViewModel.LoadBooks();
+            };
+
+            this.addEditBookViewModel.SearchBookOnlineRequested += () =>
+            {
+                CurrentViewModel = this.searchBookOnlineViewModel;
+            };
+
+            this.searchBookOnlineViewModel.CancelRequested += () =>
+            {
+                CurrentViewModel = this.addEditBookViewModel;
             }; 
+
             // set a default view
             CurrentViewModel = this.loginViewModel;
         }
