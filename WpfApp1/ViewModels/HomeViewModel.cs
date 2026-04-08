@@ -89,7 +89,7 @@ namespace WpfApp1.ViewModels
                 ? new(this.bookService.GetBooksById(this.authService.CurrentUser.ID))
                 : [];
 
-            GenreOptions = new ObservableCollection<string>(new[] { "All" }.Concat(allBooks.Select(b => b.Genre)));
+            GenreOptions = new ObservableCollection<string>(new[] { "All" }.Concat(allBooks.Select(b => b.Genre).Distinct()));
 
             // make sure the fields are empty/default when navigating to Home View
             SearchText = string.Empty;
