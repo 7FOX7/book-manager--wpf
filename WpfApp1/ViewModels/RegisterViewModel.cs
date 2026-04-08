@@ -50,7 +50,7 @@ namespace WpfApp1.ViewModels
 
             if (Password != ConfirmPassword)
             {
-                ErrorMessage += "Failure. Password doesn't match Confirm password.";
+                ErrorMessage += "Failure. Passwords don't match.";
                 return;
             }
 
