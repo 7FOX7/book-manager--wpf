@@ -66,7 +66,7 @@ namespace WpfApp1.ViewModels
 
             if (!isNewUser)
             {
-                ErrorMessage += "Failure. User with the same username already exists.";
+                ErrorMessage += "Failure. User already exists.";
                 return;
             }
 
