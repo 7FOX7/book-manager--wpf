@@ -47,11 +47,18 @@ namespace WpfApp1.ViewModels
         {
             ErrorMessage = string.Empty;
 
+            // if either field is empty
+            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+            {
+                ErrorMessage += "Failure. Make sure there are no empty fields.";
+                return;
+            }
+
             User? user = authService.Login(Username, Password);
 
             if (user == null)
             {
-                ErrorMessage += "Failure. Invalid credentials.";
+                ErrorMessage += "Failure. No user with the given credentials was found.";
                 return;
             }
 
