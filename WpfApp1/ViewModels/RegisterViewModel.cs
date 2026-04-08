@@ -41,6 +41,13 @@ namespace WpfApp1.ViewModels
         {
             ErrorMessage = string.Empty;
 
+            // if either field is empty
+            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password) || string.IsNullOrWhiteSpace(ConfirmPassword))
+            {
+                ErrorMessage += "Failure. Make sure there are no empty fields.";
+                return; 
+            }
+
             if (Password != ConfirmPassword)
             {
                 ErrorMessage += "Failure. Password doesn't match Confirm password.";
