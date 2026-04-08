@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Net;
 using System.Text;
 using WpfApp1.Models;
 using WpfApp1.Services;
@@ -34,6 +35,13 @@ namespace WpfApp1.ViewModels
             this.authService = authService;
         }
 
+        private void Reset()
+        {
+            Username = string.Empty; 
+            Password = string.Empty;
+            ErrorMessage = string.Empty;
+        }
+
         [RelayCommand]
         private void Login()
         {
@@ -54,6 +62,8 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void GoToRegister()
         {
+            // make sure to empty fields before changing the view
+            Reset(); 
             RegisterRequested?.Invoke(); 
         }
     }
