@@ -118,6 +118,11 @@ namespace WpfApp1.ViewModels
                 errorMessage += "Make sure to enter a book genre\n"; 
             }
 
+            if (Genre.Trim().ToLower() == "all")
+            {
+                errorMessage += "Invalid genre\n";
+            }
+
             // show an error message window
             if (!string.IsNullOrWhiteSpace(errorMessage))
             {
