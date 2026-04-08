@@ -36,6 +36,14 @@ namespace WpfApp1.ViewModels
             this.authService = authService;
         }
 
+        private void Reset()
+        {
+            Username = string.Empty;
+            Password = string.Empty;
+            ConfirmPassword = string.Empty;
+            ErrorMessage = string.Empty;
+        }
+
         [RelayCommand]
         private void Register()
         {
@@ -69,6 +77,8 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void GoToLogin()
         {
+            // make sure to empty fields before changing the view
+            Reset(); 
             LoginRequested?.Invoke();
         }
     }
