@@ -58,60 +58,77 @@
 
             <StackPanel Orientation="Horizontal">
                 <!--  Search TextBox with placeholder  -->
-                <Grid Width="260">
-                    <TextBox
-                        x:Name="SearchBox"
+                <StackPanel Width="260">
+                    <TextBlock
+                        Margin="0,0,0,6"
+                        FontSize="11"
+                        Foreground="#000000"
+                        Text="Search" />
+                    <Grid>
+                        <TextBox
+                            x:Name="SearchBox"
+                            Height="34"
+                            Padding="10,7"
+                            Background="White"
+                            BorderBrush="#D1D5DB"
+                            BorderThickness="1"
+                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <!--  Placeholder  -->
+                        <TextBlock
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            Foreground="#9CA3AF"
+                            IsHitTestVisible="False"
+                            Text="Search by title...">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </StackPanel>
+
+                <!--  Genre filter  -->
+                <StackPanel Width="160" Margin="12,0,0,0">
+                    <TextBlock
+                        Margin="0,0,0,6"
+                        FontSize="11"
+                        Foreground="#000000"
+                        Text="Genre Filter" />
+                    <ComboBox
                         Height="34"
-                        Padding="10,7"
+                        Padding="8,0"
                         Background="White"
                         BorderBrush="#D1D5DB"
                         BorderThickness="1"
-                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-
-                    <!--  Placeholder  -->
-                    <TextBlock
-                        Margin="12,0,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="13"
-                        Foreground="#9CA3AF"
-                        IsHitTestVisible="False"
-                        Text="Search by title...">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </Grid>
-
-                <!--  Genre filter  -->
-                <ComboBox
-                    Width="160"
-                    Height="34"
-                    Margin="12,0,0,0"
-                    Padding="8,0"
-                    Background="White"
-                    BorderBrush="#D1D5DB"
-                    BorderThickness="1"
-                    ItemsSource="{Binding GenreOptions}"
-                    SelectedItem="{Binding SelectedGenre}" />
+                        ItemsSource="{Binding GenreOptions}"
+                        SelectedItem="{Binding SelectedGenre}" />
+                </StackPanel>
 
                 <!--  Status filter  -->
-                <ComboBox
-                    Width="180"
-                    Height="34"
-                    Margin="12,0,0,0"
-                    Padding="8,0"
-                    Background="White"
-                    BorderBrush="#D1D5DB"
-                    BorderThickness="1"
-                    ItemsSource="{Binding StatusOptions}"
-                    SelectedItem="{Binding SelectedStatus}" />
+                <StackPanel Width="180" Margin="12,0,0,0">
+                    <TextBlock
+                        Margin="0,0,0,6"
+                        FontSize="11"
+                        Foreground="#000000"
+                        Text="Status Filter" />
+                    <ComboBox
+                        Height="34"
+                        Padding="8,0"
+                        Background="White"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        ItemsSource="{Binding StatusOptions}"
+                        SelectedItem="{Binding SelectedStatus}" />
+                </StackPanel>
             </StackPanel>
         </Border>
 
