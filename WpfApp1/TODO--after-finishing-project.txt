@@ -3,3 +3,7 @@
 2. Move all enums like SearchStatus, and StatusType to 'Enums' folder
 
 3. Make text messages from MessageBox.Show() consistent (same caption, body text, etc.)
+
+4. Make sure colors are consistent across the whole application (for example, sidebar color, button colors, etc.)
+
+5. Replace calling .PopulateFields() when the mode is 'Add' with something else in 'MainViewModel'
