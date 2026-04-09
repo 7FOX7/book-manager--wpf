@@ -23,5 +23,11 @@
         <DataTemplate DataType="{x:Type vm:SearchBookOnlineViewModel}">
             <views:SearchBookOnlineView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ShellViewModel}">
+            <views:ShellView />
+        </DataTemplate>
     </Application.Resources>
 </Application>

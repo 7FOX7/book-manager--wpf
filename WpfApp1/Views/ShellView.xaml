@@ -1,0 +1,68 @@
+﻿<UserControl
+    x:Class="WpfApp1.Views.ShellView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WpfApp1.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewmodels:ShellViewModel}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Sidebar  -->
+        <Border Grid.Column="0" Background="#1E293B">
+            <StackPanel>
+                <!--  Branding  -->
+                <Border Padding="20,22,20,18" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="17"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Book Manager" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Nav items  -->
+                <StackPanel Margin="12,14,12,0">
+                    <Button
+                        Command="{Binding NavigateToMyBooksCommand}"
+                        Content="My Books"
+                        Style="{StaticResource NavButton}" />
+
+                    <Button
+                        Command="{Binding NavigateToDashboardCommand}"
+                        Content="Dashboard"
+                        Style="{StaticResource NavButton}" />
+
+                    <Button
+                        Command="{Binding NavigateToAddBookCommand}"
+                        Content="Add Book"
+                        Style="{StaticResource NavButton}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!--  Main content  -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" />
+    </Grid>
+</UserControl>

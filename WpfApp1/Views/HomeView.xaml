@@ -28,24 +28,12 @@
             Background="White"
             BorderBrush="#E2E8F0"
             BorderThickness="0,0,0,1">
-            <Grid>
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="22"
-                    FontWeight="Bold"
-                    Text="My Books" />
-                <Button
-                    Height="36"
-                    Padding="18,0"
-                    HorizontalAlignment="Right"
-                    Background="#2563EB"
-                    BorderThickness="0"
-                    Command="{Binding AddBookCommand}"
-                    Content="+ Add Book"
-                    Cursor="Hand"
-                    FontSize="13"
-                    Foreground="White" />
-            </Grid>
+
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="22"
+                FontWeight="Bold"
+                Text="My Books" />
         </Border>
 
         <!--  Search and Filter Bar  -->

@@ -38,6 +38,8 @@ namespace WpfApp1
             services.AddSingleton<HomeViewModel>();
             services.AddSingleton<AddEditBookViewModel>(); 
             services.AddSingleton<SearchBookOnlineViewModel>();
+            services.AddSingleton<DashboardViewModel>();
+            services.AddSingleton<ShellViewModel>();
             services.AddSingleton<MainViewModel>();
             // all views will be rendered in main view thank to CurrentViewModel. So, no need to register each view separately
             services.AddSingleton<MainWindow>();
