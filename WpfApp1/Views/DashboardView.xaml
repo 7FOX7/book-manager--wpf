@@ -8,116 +8,82 @@
     xmlns:viewmodels="clr-namespace:WpfApp1.ViewModels"
     d:DataContext="{d:DesignInstance Type=viewmodels:DashboardViewModel}"
     mc:Ignorable="d">
-    <ScrollViewer HorizontalAlignment="Center" VerticalAlignment="Center">
-        <StackPanel Margin="32,28,32,28">
-            <!--  Header  -->
-            <TextBlock
-                Margin="0,0,0,24"
-                FontSize="24"
-                FontWeight="Bold"
-                Foreground="#1E293B"
-                Text="Dashboard" />
 
-            <!--  Stats cards  -->
-            <Grid Margin="0,0,0,24">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+    <UserControl.Resources>
+        <Style x:Key="StatsBorder" TargetType="Border">
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Padding" Value="20,18" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+    </UserControl.Resources>
 
-                <!--  Total Books  -->
-                <Border
-                    Grid.Column="0"
-                    Margin="0,0,8,0"
-                    Padding="20,18"
-                    Background="White"
-                    BorderBrush="#E2E8F0"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="12"
-                            Foreground="#6B7280"
-                            Text="Total Books" />
-                        <TextBlock
-                            Margin="0,6,0,0"
-                            FontSize="34"
-                            FontWeight="Bold"
-                            Foreground="#1E293B"
-                            Text="{Binding TotalBooks}" />
-                    </StackPanel>
-                </Border>
+    <StackPanel
+        Margin="32,28,32,28"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <!--  Header  -->
+        <TextBlock
+            Margin="0,0,0,24"
+            FontSize="24"
+            FontWeight="Bold"
+            Foreground="#1E293B"
+            Text="Dashboard" />
 
-                <!--  Finished  -->
-                <Border
-                    Grid.Column="1"
-                    Margin="0,0,8,0"
-                    Padding="20,18"
-                    Background="White"
-                    BorderBrush="#E2E8F0"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="12"
-                            Foreground="#6B7280"
-                            Text="Finished" />
-                        <TextBlock
-                            Margin="0,6,0,0"
-                            FontSize="34"
-                            FontWeight="Bold"
-                            Foreground="#22C55E"
-                            Text="{Binding FinishedCount}" />
-                    </StackPanel>
-                </Border>
+        <!--  Stats cards  -->
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-                <!--  Currently Reading  -->
-                <Border
-                    Grid.Column="2"
-                    Margin="0,0,8,0"
-                    Padding="20,18"
-                    Background="White"
-                    BorderBrush="#E2E8F0"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="12"
-                            Foreground="#6B7280"
-                            Text="Currently Reading" />
-                        <TextBlock
-                            Margin="0,6,0,0"
-                            FontSize="34"
-                            FontWeight="Bold"
-                            Foreground="#2563EB"
-                            Text="{Binding CurrentlyReadingCount}" />
-                    </StackPanel>
-                </Border>
+            <!--  Total Books  -->
+            <Border Grid.Column="0" Style="{StaticResource StatsBorder}">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Text="Total Books" />
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Text="{Binding TotalBooks}" />
+                </StackPanel>
+            </Border>
 
-                <!--  Want to Read  -->
-                <Border
-                    Grid.Column="3"
-                    Padding="20,18"
-                    Background="White"
-                    BorderBrush="#E2E8F0"
-                    BorderThickness="1"
-                    CornerRadius="8">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="12"
-                            Foreground="#6B7280"
-                            Text="Want to Read" />
-                        <TextBlock
-                            Margin="0,6,0,0"
-                            FontSize="34"
-                            FontWeight="Bold"
-                            Foreground="#F59E0B"
-                            Text="{Binding WantToReadCount}" />
-                    </StackPanel>
-                </Border>
-            </Grid>
-        </StackPanel>
-    </ScrollViewer>
+            <!--  Favorite Genre  -->
+            <Border Grid.Column="1" Style="{StaticResource StatsBorder}">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Text="Favorite Genre" />
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Text="{Binding FavoriteGenre}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!--  Pie chart  -->
+        <Border Grid.Column="0" Style="{StaticResource StatsBorder}">
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,16"
+                    FontSize="15"
+                    FontWeight="SemiBold"
+                    Text="Books by Status" />
+                <lvc:PieChart
+                    Height="300"
+                    AnimationsSpeed="0:0:0.4"
+                    LegendPosition="Bottom"
+                    Series="{Binding StatusSeries}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
 </UserControl>

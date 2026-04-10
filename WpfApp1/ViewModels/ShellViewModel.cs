@@ -39,7 +39,7 @@ namespace WpfApp1.ViewModels
         private void NavigateToDashboard()
         {
             CurrentViewModel = dashboardViewModel;
-            // call a method to make calculations for showing the total books, favorite genre, etc.
+            dashboardViewModel.LoadData(); 
         }
 
         [RelayCommand]
