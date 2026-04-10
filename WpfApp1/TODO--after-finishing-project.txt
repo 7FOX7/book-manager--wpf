@@ -7,3 +7,5 @@
 4. Make sure colors are consistent across the whole application (for example, sidebar color, button colors, etc.)
 
 5. Replace calling .PopulateFields() when the mode is 'Add' with something else in 'MainViewModel'
+
+6. Add the 'Primary Color' global style variable to not hardcode a color every time
