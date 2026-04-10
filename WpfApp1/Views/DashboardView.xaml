@@ -20,70 +20,85 @@
         </Style>
     </UserControl.Resources>
 
-    <StackPanel
-        Margin="32,28,32,28"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
         <!--  Header  -->
-        <TextBlock
-            Margin="0,0,0,24"
-            FontSize="24"
-            FontWeight="Bold"
-            Foreground="#1E293B"
-            Text="Dashboard" />
+        <Border
+            Grid.Row="0"
+            Padding="24,14"
+            Background="White"
+            BorderBrush="#E2E8F0"
+            BorderThickness="0,0,0,1">
 
-        <!--  Stats cards  -->
-        <Grid Margin="0,0,0,24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="22"
+                FontWeight="Bold"
+                Text="Dashboard" />
+        </Border>
 
-            <!--  Total Books  -->
+        <StackPanel
+            Grid.Row="1"
+            Margin="32,28,32,28"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <!--  Stats cards  -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Total Books  -->
+                <Border Grid.Column="0" Style="{StaticResource StatsBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Text="Total Books" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Text="{Binding TotalBooks}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Favorite Genre  -->
+                <Border Grid.Column="1" Style="{StaticResource StatsBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Text="Favorite Genre" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Text="{Binding FavoriteGenre}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!--  Pie chart  -->
             <Border Grid.Column="0" Style="{StaticResource StatsBorder}">
                 <StackPanel>
                     <TextBlock
+                        Margin="0,0,0,16"
                         FontSize="15"
                         FontWeight="SemiBold"
-                        Text="Total Books" />
-                    <TextBlock
-                        Margin="0,6,0,0"
-                        FontSize="20"
-                        FontWeight="Bold"
-                        Text="{Binding TotalBooks}" />
+                        Text="Books by Status" />
+                    <lvc:PieChart
+                        Height="300"
+                        AnimationsSpeed="0:0:0.4"
+                        LegendPosition="Bottom"
+                        Series="{Binding StatusSeries}" />
                 </StackPanel>
             </Border>
-
-            <!--  Favorite Genre  -->
-            <Border Grid.Column="1" Style="{StaticResource StatsBorder}">
-                <StackPanel>
-                    <TextBlock
-                        FontSize="15"
-                        FontWeight="SemiBold"
-                        Text="Favorite Genre" />
-                    <TextBlock
-                        Margin="0,6,0,0"
-                        FontSize="20"
-                        FontWeight="Bold"
-                        Text="{Binding FavoriteGenre}" />
-                </StackPanel>
-            </Border>
-        </Grid>
-
-        <!--  Pie chart  -->
-        <Border Grid.Column="0" Style="{StaticResource StatsBorder}">
-            <StackPanel>
-                <TextBlock
-                    Margin="0,0,0,16"
-                    FontSize="15"
-                    FontWeight="SemiBold"
-                    Text="Books by Status" />
-                <lvc:PieChart
-                    Height="300"
-                    AnimationsSpeed="0:0:0.4"
-                    LegendPosition="Bottom"
-                    Series="{Binding StatusSeries}" />
-            </StackPanel>
-        </Border>
-    </StackPanel>
+        </StackPanel>
+    </Grid>
 </UserControl>

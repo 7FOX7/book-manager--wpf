@@ -11,13 +11,15 @@
 
     <UserControl.Resources>
         <Style x:Key="NavButton" TargetType="Button">
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="Black" />
             <Setter Property="Height" Value="42" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="Padding" Value="14,0" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="Margin" Value="0,0,0,12" />
             <Setter Property="BorderThickness" Value="0" />
         </Style>
     </UserControl.Resources>
