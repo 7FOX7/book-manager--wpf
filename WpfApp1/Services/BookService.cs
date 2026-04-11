@@ -23,7 +23,7 @@ namespace WpfApp1.Services
 
         public Book? GetBookByTitleAndAuthor(string title, string author)
         {
-            return context.Books.FirstOrDefault(b => b.Title == title && b.Author == author);
+            return context.Books.FirstOrDefault(b => b.Title.ToLower() == title.Trim().ToLower() && b.Author.ToLower() == author.Trim().ToLower());
         }
 
         public void AddBook(Book book)

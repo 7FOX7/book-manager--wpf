@@ -18,7 +18,7 @@ namespace WpfApp1.ViewModels
         private readonly IBookService bookService;
 
         [ObservableProperty]
-        private int bookId = 0; 
+        private int bookId = -1; 
 
         [ObservableProperty]
         private string title = string.Empty;
@@ -81,7 +81,7 @@ namespace WpfApp1.ViewModels
 
         private void Reset()
         {
-            BookId = 0; 
+            BookId = -1; 
             Title = string.Empty;
             Author = string.Empty;
             Genre = string.Empty;
@@ -123,6 +123,11 @@ namespace WpfApp1.ViewModels
                 errorMessage += "Invalid genre\n";
             }
 
+            if (bookService.GetBookByTitleAndAuthor(Title, Author) != null && bookService.GetBookByTitleAndAuthor(Title, Author)?.ID != BookId)
+            {
+                errorMessage += "You already have the book in your collection\n";
+            }
+
             // show an error message window
             if (!string.IsNullOrWhiteSpace(errorMessage))
             {
@@ -136,9 +141,9 @@ namespace WpfApp1.ViewModels
                 bookService.UpdateBook(new Book
                 {
                     ID = BookId,
-                    Title = Title,
-                    Author = Author,
-                    Genre = Genre,
+                    Title = Title.Trim(),
+                    Author = Author.Trim(),
+                    Genre = Genre.Trim(),
                     Status = SelectedStatus,
                     Rating = SelectedRating,
                     Notes = Notes,
@@ -146,14 +151,13 @@ namespace WpfApp1.ViewModels
                     UserID = this.authService.CurrentUser!.ID
                 }); 
             }
-
             else
             {
                 bookService.AddBook(new Book
                 {
-                    Title = Title,
-                    Author = Author,
-                    Genre = Genre,
+                    Title = Title.Trim(),
+                    Author = Author.Trim(),
+                    Genre = Genre.Trim(),
                     Status = SelectedStatus,
                     Rating = SelectedRating,
                     Notes = Notes,
