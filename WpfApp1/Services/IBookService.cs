@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using WpfApp1.Models;
 
 namespace WpfApp1.Services
@@ -11,10 +9,10 @@ namespace WpfApp1.Services
 
         Book? GetBookByTitleAndAuthor(string title, string author);
 
-        void AddBook(Book book);
+        bool AddBook(Book book);
 
-        void UpdateBook(Book book); 
+        bool UpdateBook(Book book);
 
-        void DeleteBook(int bookId); 
+        bool DeleteBook(int bookId);
     }
 }

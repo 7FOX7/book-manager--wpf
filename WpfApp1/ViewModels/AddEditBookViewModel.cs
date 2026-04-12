@@ -2,8 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
-using System.Printing;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
 using WpfApp1.Enums;
@@ -48,14 +46,13 @@ namespace WpfApp1.ViewModels
 
         // will be invoked when a user clicks 'Search Book Online' button
         // when invoked - will navigate a user to SearchBookOnline View
-        public event Action? SearchBookOnlineRequested; 
+        public event Action? SearchBookOnlineRequested;
 
         public static IEnumerable<StatusType> StatusOptions => Enum.GetValues<StatusType>();
-
-        public static List<int> RatingOptions => [ 1, 2, 3, 4, 5 ];
+        public static List<int> RatingOptions => [1, 2, 3, 4, 5];
 
         // if we're adding a new book, this value will be false. when editing - true
-        private bool isEdit = false; 
+        private bool isEdit = false;
 
         public AddEditBookViewModel(IAuthService authService, IBookService bookService)
         {
@@ -65,15 +62,15 @@ namespace WpfApp1.ViewModels
 
         public void PopulateFields(bool isEdit, Book? bookToEdit = null)
         {
-            this.isEdit = isEdit; 
+            this.isEdit = isEdit;
 
             if (bookToEdit is not null)
             {
-                BookId = bookToEdit.ID; 
+                BookId = bookToEdit.ID;
                 Title = bookToEdit.Title;
                 Author = bookToEdit.Author;
                 Genre = bookToEdit.Genre;
-                SelectedStatus = bookToEdit.Status; 
+                SelectedStatus = bookToEdit.Status;
                 SelectedRating = bookToEdit.Rating;
                 Notes = bookToEdit.Notes;
                 CoverUrl = bookToEdit.CoverUrl;
@@ -82,7 +79,7 @@ namespace WpfApp1.ViewModels
 
         private void Reset()
         {
-            BookId = -1; 
+            BookId = -1;
             Title = string.Empty;
             Author = string.Empty;
             Genre = string.Empty;
@@ -95,7 +92,7 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void Cancel()
         {
-            Reset(); 
+            Reset();
             CancelRequested?.Invoke();
         }
 
@@ -106,40 +103,38 @@ namespace WpfApp1.ViewModels
 
             if (string.IsNullOrWhiteSpace(Title.Trim()))
             {
-                errorMessage += "Make sure to enter a book title\n";
+                errorMessage += "Title is required.\n";
             }
 
             if (string.IsNullOrWhiteSpace(Author.Trim()))
             {
-                errorMessage += "Make sure to enter a book author\n";
+                errorMessage += "Author is required.\n";
             }
 
             if (string.IsNullOrWhiteSpace(Genre.Trim()))
             {
-                errorMessage += "Make sure to enter a book genre\n"; 
+                errorMessage += "Genre is required.\n"; 
             }
 
             if (Genre.Trim().ToLower() == "all")
             {
-                errorMessage += "Invalid genre\n";
+                errorMessage += "Genre cannot be 'all'.\n";
             }
 
             if (bookService.GetBookByTitleAndAuthor(Title, Author) != null && bookService.GetBookByTitleAndAuthor(Title, Author)?.ID != BookId)
             {
-                errorMessage += "You already have the book in your collection\n";
+                errorMessage += "You already have this book in your collection.\n";
             }
 
             // show an error message window
             if (!string.IsNullOrWhiteSpace(errorMessage))
             {
-                MessageBox.Show(errorMessage, "Save failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(errorMessage, "Validation error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return; 
             }
 
-           
-            if (isEdit == true)
-            {
-                bookService.UpdateBook(new Book
+            bool success = isEdit ? bookService.UpdateBook(
+                new Book
                 {
                     ID = BookId,
                     Title = Title.Trim(),
@@ -149,12 +144,10 @@ namespace WpfApp1.ViewModels
                     Rating = SelectedRating,
                     Notes = Notes,
                     CoverUrl = CoverUrl,
-                    UserID = this.authService.CurrentUser!.ID
-                }); 
-            }
-            else
-            {
-                bookService.AddBook(new Book
+                    UserID = authService.CurrentUser!.ID
+                }
+            ) : bookService.AddBook(
+                new Book
                 {
                     Title = Title.Trim(),
                     Author = Author.Trim(),
@@ -163,20 +156,26 @@ namespace WpfApp1.ViewModels
                     Rating = SelectedRating,
                     Notes = Notes,
                     CoverUrl = CoverUrl,
-                    UserID = this.authService.CurrentUser!.ID
-                });
+                    UserID = authService.CurrentUser!.ID
+                }
+            );
+
+            if (!success)
+            {
+                MessageBox.Show("An unexpected error occurred while saving the book. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
 
             MessageBox.Show("Book details were saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
-            Reset(); 
-            CancelRequested?.Invoke(); 
+            Reset();
+            CancelRequested?.Invoke();
         }
 
         [RelayCommand]
         private void SearchBookOnline()
         {
-            SearchBookOnlineRequested?.Invoke(); 
+            SearchBookOnlineRequested?.Invoke();
         }
     }
 }

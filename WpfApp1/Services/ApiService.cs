@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using WpfApp1.Models;
 
 namespace WpfApp1.Services
@@ -20,7 +21,7 @@ namespace WpfApp1.Services
 
         public async Task<List<BookSearchResult>> SearchBooksByTitle(string title)
         {
-            string url = $"https://openlibrary.org/search.json?title={title}&fields=title,author_name,cover_i&limit=10";
+            string url = $"https://openlibrary.org/search.json?title={Uri.EscapeDataString(title)}&fields=title,author_name,cover_i&limit=11";
 
             var response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
@@ -29,9 +30,9 @@ namespace WpfApp1.Services
 
             List<Doc>? docs = JsonSerializer.Deserialize<SearchResponse>(json)?.Docs;
 
-            if (!docs.Any())
+            if (docs is null || !docs.Any())
             {
-                return []; 
+                return [];
             }
 
             return [.. docs.Select(doc => new BookSearchResult

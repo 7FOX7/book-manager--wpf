@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using WpfApp1.Data;
 using WpfApp1.Models;
 
@@ -26,13 +25,21 @@ namespace WpfApp1.Services
             return context.Books.FirstOrDefault(b => b.Title.ToLower() == title.Trim().ToLower() && b.Author.ToLower() == author.Trim().ToLower());
         }
 
-        public void AddBook(Book book)
+        public bool AddBook(Book book)
         {
-            context.Books.Add(book);
-            context.SaveChanges();
+            try
+            {
+                context.Books.Add(book);
+                context.SaveChanges();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
-        public void UpdateBook(Book book)
+        public bool UpdateBook(Book book)
         {
             try
             {
@@ -44,23 +51,29 @@ namespace WpfApp1.Services
                 }
 
                 context.Books.Update(book);
-
                 context.SaveChanges();
+                return true;
             }
-
-            catch (Exception) { }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
-        public void DeleteBook(int bookId)
+        public bool DeleteBook(int bookId)
         {
             try
             {
-                Book toDelete = context.Books.Find(bookId) ?? throw new ArgumentException($"Can't find a book with id: ${bookId}");
+                Book toDelete = context.Books.Find(bookId) ?? throw new ArgumentException($"Cannot find a book with id: {bookId}");
 
-                context.Books.Remove(toDelete); 
+                context.Books.Remove(toDelete);
                 context.SaveChanges();
+                return true;
             }
-            catch (ArgumentException) { }
+            catch (Exception)
+            {
+                return false;
+            }
         }
     }
 }

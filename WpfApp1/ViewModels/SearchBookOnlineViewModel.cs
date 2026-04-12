@@ -32,11 +32,11 @@ namespace WpfApp1.ViewModels
         private BookSearchResult? selectedBook;
 
         // when invoked - will navigate back to previous view
-        public event Action? CancelRequested; 
+        public event Action? CancelRequested;
 
         public SearchBookOnlineViewModel(IApiService apiService, IBookService bookService, IAuthService authService)
         {
-            this.apiService = apiService; 
+            this.apiService = apiService;
             this.bookService = bookService;
             this.authService = authService;
         }
@@ -54,7 +54,7 @@ namespace WpfApp1.ViewModels
         {
             try
             {
-                BookResults = []; 
+                BookResults = [];
                 string title = SearchText.Trim();
 
                 if (string.IsNullOrWhiteSpace(title))
@@ -76,8 +76,7 @@ namespace WpfApp1.ViewModels
             catch (Exception ex)
             {
                 SearchStatus = SearchStatusType.Error;
-
-                MessageBox.Show($"{ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Failed to retrieve results: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -89,29 +88,45 @@ namespace WpfApp1.ViewModels
         }
 
         [RelayCommand]
-        private async Task AddToCollection()
+        private void AddToCollection()
         {
-            if (SelectedBook is not null)
+            try
             {
-                // if there's already a book in a collection, then don't add it
-                if (bookService.GetBookByTitleAndAuthor(SelectedBook.Title, SelectedBook.Author) != null)
+                if (SelectedBook is not null)
                 {
-                    MessageBox.Show("You already have the book in your collection", "Info", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    // if there's already a book in a collection, then don't add it
+                    if (bookService.GetBookByTitleAndAuthor(SelectedBook.Title, SelectedBook.Author) != null)
+                    {
+                        MessageBox.Show("This book is already in your collection.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
 
-                    return;
+                        return;
+                    }
+
+                    bool success = bookService.AddBook(
+                        new Book
+                        {
+                            Title = SelectedBook.Title,
+                            Author = SelectedBook.Author,
+                            Genre = "[UNKNOWN]",
+                            Status = StatusType.WantToRead,
+                            CoverUrl = SelectedBook.CoverUrl,
+                            UserID = authService.CurrentUser!.ID
+                        }
+                    );
+
+                    if (!success)
+                    {
+                        MessageBox.Show("An unexpected error occurred while adding the book. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        
+                        return;
+                    }
+
+                    MessageBox.Show("The book has been added to your collection.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
-
-                bookService.AddBook(new Book
-                {
-                    Title = SelectedBook.Title,
-                    Author = SelectedBook.Author,
-                    Genre = "[UNKNOWN]",
-                    Status = StatusType.WantToRead, 
-                    CoverUrl = SelectedBook.CoverUrl,
-                    UserID = authService.CurrentUser!.ID
-                }); 
-
-                MessageBox.Show("The book has been added to your collection", "Note", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

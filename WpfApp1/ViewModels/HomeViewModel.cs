@@ -110,13 +110,19 @@ namespace WpfApp1.ViewModels
         {
             if (book is null) return;
 
-            MessageBoxResult result = MessageBox.Show("The book will permanently be deleted.", "Are you sure?", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
+            MessageBoxResult result = MessageBox.Show($"Are you sure you want to permanently delete \"{book.Title}\"?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
 
-            if (result == MessageBoxResult.Yes)
+            if (result != MessageBoxResult.Yes) return;
+
+            bool success = bookService.DeleteBook(book.ID);
+
+            if (!success)
             {
-                this.bookService.DeleteBook(book.ID);
-                LoadBooks();
+                MessageBox.Show("An unexpected error occurred while deleting the book. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
+
+            LoadBooks();
         }
     }
 }
