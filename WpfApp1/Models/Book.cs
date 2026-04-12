@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using WpfApp1.Enums;
 
 namespace WpfApp1.Models
 {

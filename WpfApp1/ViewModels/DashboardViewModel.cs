@@ -8,7 +8,8 @@ using System.Collections.ObjectModel;
 using System.Text;
 using WpfApp1.Models;
 using WpfApp1.Services;
-using SkiaSharp; 
+using SkiaSharp;
+using WpfApp1.Enums;
 
 namespace WpfApp1.ViewModels
 {

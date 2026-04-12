@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using WpfApp1.Enums;
 using WpfApp1.Helpers;
 using WpfApp1.Models;
 using WpfApp1.Services;

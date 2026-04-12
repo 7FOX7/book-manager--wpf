@@ -6,6 +6,7 @@ using System.Printing;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
+using WpfApp1.Enums;
 using WpfApp1.Models;
 using WpfApp1.Services;
 

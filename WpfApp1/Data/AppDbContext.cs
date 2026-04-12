@@ -1,5 +1,6 @@
 ﻿using BCrypt.Net;
 using Microsoft.EntityFrameworkCore;
+using WpfApp1.Enums;
 using WpfApp1.Models;
 
 namespace WpfApp1.Data

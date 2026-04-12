@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
-namespace WpfApp1.Models
+namespace WpfApp1.Enums
 {
     public enum StatusType
     {
