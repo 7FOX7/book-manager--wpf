@@ -1,8 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using WpfApp1.Models;
 using WpfApp1.Services;
 
@@ -47,38 +45,45 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void Register()
         {
-            ErrorMessage = string.Empty;
-
-            // if either field is empty
-            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password) || string.IsNullOrWhiteSpace(ConfirmPassword))
+            try
             {
-                ErrorMessage += "Failure. Make sure there are no empty fields.";
-                return; 
-            }
+                ErrorMessage = string.Empty;
 
-            if (Password != ConfirmPassword)
+                // if either field is empty
+                if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password) || string.IsNullOrWhiteSpace(ConfirmPassword))
+                {
+                    ErrorMessage = "Failure. Make sure there are no empty fields.";
+                    return;
+                }
+
+                if (Password != ConfirmPassword)
+                {
+                    ErrorMessage = "Failure. Passwords don't match.";
+                    return;
+                }
+
+                bool isNewUser = authService.Register(Username, Password);
+
+                if (!isNewUser)
+                {
+                    ErrorMessage = "Failure. User already exists.";
+                    return;
+                }
+
+                // trigger an event
+                RegisterSuccess?.Invoke();
+            }
+            catch (Exception)
             {
-                ErrorMessage += "Failure. Passwords don't match.";
-                return;
+                ErrorMessage = "An unexpected error occurred. Please try again.";
             }
-
-            bool isNewUser = authService.Register(Username, Password);
-
-            if (!isNewUser)
-            {
-                ErrorMessage += "Failure. User already exists.";
-                return;
-            }
-
-            // trigger an event; 
-            RegisterSuccess?.Invoke();
         }
 
         [RelayCommand]
         private void GoToLogin()
         {
             // make sure to empty fields before changing the view
-            Reset(); 
+            Reset();
             LoginRequested?.Invoke();
         }
     }

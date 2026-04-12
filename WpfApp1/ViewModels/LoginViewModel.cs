@@ -1,10 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Net;
-using System.Text;
 using WpfApp1.Models;
 using WpfApp1.Services;
 
@@ -13,21 +9,21 @@ namespace WpfApp1.ViewModels
     public partial class LoginViewModel : ObservableObject
     {
         private readonly IAuthService authService;
-        
+
         // will be invoked when a user clicks 'Register' button
         public event Action? RegisterRequested;
 
         // will be invoked when login is successful
-        public event Action? LoginSuccess; 
+        public event Action? LoginSuccess;
 
         [ObservableProperty]
         private string username = string.Empty;
 
         [ObservableProperty]
-        private string password = string.Empty; 
+        private string password = string.Empty;
 
         [ObservableProperty]
-        private string errorMessage = string.Empty; 
+        private string errorMessage = string.Empty;
 
         // pass an interface instead of a class for better abstraction
         public LoginViewModel(IAuthService authService)
@@ -37,7 +33,7 @@ namespace WpfApp1.ViewModels
 
         private void Reset()
         {
-            Username = string.Empty; 
+            Username = string.Empty;
             Password = string.Empty;
             ErrorMessage = string.Empty;
         }
@@ -45,33 +41,42 @@ namespace WpfApp1.ViewModels
         [RelayCommand]
         private void Login()
         {
-            ErrorMessage = string.Empty;
-
-            // if either field is empty
-            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+            try
             {
-                ErrorMessage += "Failure. Make sure there are no empty fields.";
-                return;
+                ErrorMessage = string.Empty;
+
+                // if either field is empty
+                if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+                {
+                    ErrorMessage = "Failure. Make sure there are no empty fields.";
+
+                    return;
+                }
+
+                User? user = authService.Login(Username, Password);
+
+                if (user == null)
+                {
+                    ErrorMessage = "Failure. No user with the given credentials was found.";
+                    
+                    return;
+                }
+
+                // trigger an event
+                LoginSuccess?.Invoke();
             }
-
-            User? user = authService.Login(Username, Password);
-
-            if (user == null)
+            catch (Exception)
             {
-                ErrorMessage += "Failure. No user with the given credentials was found.";
-                return;
+                ErrorMessage = "An unexpected error occurred. Please try again.";
             }
-
-            // trigger an event; 
-            LoginSuccess?.Invoke();
         }
 
         [RelayCommand]
         private void GoToRegister()
         {
             // make sure to empty fields before changing the view
-            Reset(); 
-            RegisterRequested?.Invoke(); 
+            Reset();
+            RegisterRequested?.Invoke();
         }
     }
 }
